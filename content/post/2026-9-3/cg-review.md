@@ -26,8 +26,10 @@ draft: false
 - [Anti-Aliasing](#anti-aliasing)
   - [MSAA](#msaa)
   - [TAA](#taa)
+- [Compositor \& Display](#compositor--display)
+  - [](#)
+  - [V-SYNC and Double Buffering](#v-sync-and-double-buffering)
 - [Other](#other)
-  - [V-SYNC \& Double Buffering](#v-sync--double-buffering)
   - [DSLL](#dsll)
   - [PhysX](#physx)
 
@@ -43,7 +45,9 @@ draft: false
 
 2、Tessellation Shader 如何实现细分曲面？相比早期的 Bump map/Normal map，它有什么优势？是模型级别还是像素级别，乃至次像素级别？
 
-3、GPU-Driven Pipeline 中为什么大量使用了 Compute Shader 以及 Mesh/Cull Shader？它们具体是怎么工作的？
+3、Mesh Shader 作为新一代的顶点相关的处理，相比传统的 Vertex Shader + Tessellation Shader (optional) + Geometry Shader (optional) 的优势在哪？
+
+4、GPU-Driven Pipeline 中为什么大量使用了 Compute Shader 以及 Mesh/Cull Shader？它们具体是怎么工作的？
 
 ### Coordinate System
 
@@ -729,9 +733,11 @@ $$S(x_i, \omega_i, x_o, \omega_o) = \frac{dL_o(x_o, \omega_o)}{d \Phi_i(x_i, \om
 
 ### [TAA](https://zhytou.github.io/post/2024-8-1/games101/#taa)
 
-## Other
+## Compositor & Display
 
-### V-SYNC & Double Buffering
+### 
+
+### V-SYNC and Double Buffering
 
 1、双缓冲技术是什么？V-SYNC又解决了什么问题？
 
@@ -755,6 +761,8 @@ GPU 在 GL_BACK 完成一帧渲染后，通过交换指令（如 `glfwSwapBuffer
 | V-Sync | 无特定厂商，行业通用标准 | 强制 GPU 等待显示器 V-Blank 信号后交换缓冲区，帧率锁定为显示器固定刷新率的整数倍 | 无需额外硬件，所有显卡和显示器通用；彻底消除画面撕裂 | 输入延迟高，低帧率时触发整数倍降帧导致明显卡顿 |
 | G-Sync | NVIDIA | 显示器内置 NVIDIA 专有硬件模块，动态调整刷新率实时匹配 GPU 帧率 | 消除撕裂且输入延迟低；原生支持全范围低帧率补偿（LFC），同步范围可低至 0Hz；支持 ULMB 超低动态模糊 | 需 NVIDIA 显卡 + 内置 G-Sync 模块的显示器，硬件成本高导致显示器价格显著更贵；仅适配 NVIDIA 显卡 |
 | FreeSync | AMD | 基于 VESA Adaptive-Sync 开放标准，通过 DisplayPort / HDMI 接口实现显示器刷新率动态匹配 GPU 帧率 | 无需专有硬件模块，显示器价格更经济；消除撕裂且输入延迟低；兼容性广，覆盖 AMD 及部分经认证的 NVIDIA 显卡 | 基础版无 LFC 支持，低帧率下可能失效；Premium 及以上等级才强制支持 LFC 和 HDR；不同显示器 VRR 范围差异较大 |
+
+## Other
 
 ### DSLL
 
