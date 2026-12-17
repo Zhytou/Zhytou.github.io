@@ -10,7 +10,7 @@
 <link rel=stylesheet type=text/css media=screen href=/css/main.css>
 <link rel=stylesheet type=text/css media=screen href=/css/all.css>
 <meta property="og:title" content="Vulkan Tutorial">
-<meta property="og:description" content="数据管理  逻辑缓冲 图形对象 帧缓冲 物理显存   资源描述符  绑定点 分组槽 无分组   命令系统  命令缓冲与命令池 命令录制 命令提交   管线状态  顶点数据格式 管线固定功能    数据管理 Vulkan 在数据管理上的核心哲学，是从 OpenGL 的“隐式状态机 + 驱动全权托管”彻底转向“显式控制 + 硬件解耦”。无论承载的是网格顶点数据还是纹理像素数据，Vulkan 都把资源的逻辑声明与物理显存严格剥离。这使得开发者总是先创建一个描述资源用途、尺寸、格式和访问方式的 Vulkan 对象，再通过显式的内存分配与绑定，将其映射到实际的 GPU 内存。
+<meta property="og:description" content="应用对象 数据管理  逻辑缓冲 图形对象 物理显存   资源描述符  绑定点 分组槽 无分组   命令系统  命令缓冲与命令池 命令录制 命令提交   管线状态  顶点数据格式 管线固定功能    应用对象 数据管理 Vulkan 在数据管理上的核心哲学，是从 OpenGL 的“隐式状态机 + 驱动全权托管”彻底转向“显式控制 + 硬件解耦”。无论承载的是网格顶点数据还是纹理像素数据，Vulkan 都把资源的逻辑声明与物理显存严格剥离。这使得开发者总是先创建一个描述资源用途、尺寸、格式和访问方式的 Vulkan 对象，再通过显式的内存分配与绑定，将其映射到实际的 GPU 内存。
 这套设计的核心是两个层次：
  逻辑资源（Resource Object）：描述 GPU 要使用什么数据、数据的组织方式以及使用场景。例如 VkBuffer、VkImage。 物理内存（Memory Allocation）：负责实际承载数据，决定数据存放在哪里、如何被 GPU 访问。例如 VkDeviceMemory。  值得注意的是，二者之间并非简单的一一对应关系：
  一个 VkDeviceMemory 可以被多个资源分别绑定到不同、不重叠的内存区域。 一个 VkBuffer 或 VkImage 可以绑定到一块更大的 VkDeviceMemory 中，而不必独占整块内存。  换句话说，资源的逻辑尺寸与实际内存分配尺寸也不一定相同，实际分配需要考虑内存对齐、资源布局、硬件粒度等因素。">
@@ -18,12 +18,12 @@
 <meta property="og:url" content="https://zhytou.github.io/post/2026-4-1/vulkan/"><meta property="article:section" content="post">
 <meta name=twitter:card content="summary">
 <meta name=twitter:title content="Vulkan Tutorial">
-<meta name=twitter:description content="数据管理  逻辑缓冲 图形对象 帧缓冲 物理显存   资源描述符  绑定点 分组槽 无分组   命令系统  命令缓冲与命令池 命令录制 命令提交   管线状态  顶点数据格式 管线固定功能    数据管理 Vulkan 在数据管理上的核心哲学，是从 OpenGL 的“隐式状态机 + 驱动全权托管”彻底转向“显式控制 + 硬件解耦”。无论承载的是网格顶点数据还是纹理像素数据，Vulkan 都把资源的逻辑声明与物理显存严格剥离。这使得开发者总是先创建一个描述资源用途、尺寸、格式和访问方式的 Vulkan 对象，再通过显式的内存分配与绑定，将其映射到实际的 GPU 内存。
+<meta name=twitter:description content="应用对象 数据管理  逻辑缓冲 图形对象 物理显存   资源描述符  绑定点 分组槽 无分组   命令系统  命令缓冲与命令池 命令录制 命令提交   管线状态  顶点数据格式 管线固定功能    应用对象 数据管理 Vulkan 在数据管理上的核心哲学，是从 OpenGL 的“隐式状态机 + 驱动全权托管”彻底转向“显式控制 + 硬件解耦”。无论承载的是网格顶点数据还是纹理像素数据，Vulkan 都把资源的逻辑声明与物理显存严格剥离。这使得开发者总是先创建一个描述资源用途、尺寸、格式和访问方式的 Vulkan 对象，再通过显式的内存分配与绑定，将其映射到实际的 GPU 内存。
 这套设计的核心是两个层次：
  逻辑资源（Resource Object）：描述 GPU 要使用什么数据、数据的组织方式以及使用场景。例如 VkBuffer、VkImage。 物理内存（Memory Allocation）：负责实际承载数据，决定数据存放在哪里、如何被 GPU 访问。例如 VkDeviceMemory。  值得注意的是，二者之间并非简单的一一对应关系：
  一个 VkDeviceMemory 可以被多个资源分别绑定到不同、不重叠的内存区域。 一个 VkBuffer 或 VkImage 可以绑定到一块更大的 VkDeviceMemory 中，而不必独占整块内存。  换句话说，资源的逻辑尺寸与实际内存分配尺寸也不一定相同，实际分配需要考虑内存对齐、资源布局、硬件粒度等因素。">
 <meta itemprop=name content="Vulkan Tutorial">
-<meta itemprop=description content="数据管理  逻辑缓冲 图形对象 帧缓冲 物理显存   资源描述符  绑定点 分组槽 无分组   命令系统  命令缓冲与命令池 命令录制 命令提交   管线状态  顶点数据格式 管线固定功能    数据管理 Vulkan 在数据管理上的核心哲学，是从 OpenGL 的“隐式状态机 + 驱动全权托管”彻底转向“显式控制 + 硬件解耦”。无论承载的是网格顶点数据还是纹理像素数据，Vulkan 都把资源的逻辑声明与物理显存严格剥离。这使得开发者总是先创建一个描述资源用途、尺寸、格式和访问方式的 Vulkan 对象，再通过显式的内存分配与绑定，将其映射到实际的 GPU 内存。
+<meta itemprop=description content="应用对象 数据管理  逻辑缓冲 图形对象 物理显存   资源描述符  绑定点 分组槽 无分组   命令系统  命令缓冲与命令池 命令录制 命令提交   管线状态  顶点数据格式 管线固定功能    应用对象 数据管理 Vulkan 在数据管理上的核心哲学，是从 OpenGL 的“隐式状态机 + 驱动全权托管”彻底转向“显式控制 + 硬件解耦”。无论承载的是网格顶点数据还是纹理像素数据，Vulkan 都把资源的逻辑声明与物理显存严格剥离。这使得开发者总是先创建一个描述资源用途、尺寸、格式和访问方式的 Vulkan 对象，再通过显式的内存分配与绑定，将其映射到实际的 GPU 内存。
 这套设计的核心是两个层次：
  逻辑资源（Resource Object）：描述 GPU 要使用什么数据、数据的组织方式以及使用场景。例如 VkBuffer、VkImage。 物理内存（Memory Allocation）：负责实际承载数据，决定数据存放在哪里、如何被 GPU 访问。例如 VkDeviceMemory。  值得注意的是，二者之间并非简单的一一对应关系：
  一个 VkDeviceMemory 可以被多个资源分别绑定到不同、不重叠的内存区域。 一个 VkBuffer 或 VkImage 可以绑定到一块更大的 VkDeviceMemory 中，而不必独占整块内存。  换句话说，资源的逻辑尺寸与实际内存分配尺寸也不一定相同，实际分配需要考虑内存对齐、资源布局、硬件粒度等因素。">
@@ -71,11 +71,11 @@
 </div>
 <div class=markdown>
 <ul>
+<li><a href=#%e5%ba%94%e7%94%a8%e5%af%b9%e8%b1%a1>应用对象</a></li>
 <li><a href=#%e6%95%b0%e6%8d%ae%e7%ae%a1%e7%90%86>数据管理</a>
 <ul>
 <li><a href=#%e9%80%bb%e8%be%91%e7%bc%93%e5%86%b2>逻辑缓冲</a></li>
 <li><a href=#%e5%9b%be%e5%bd%a2%e5%af%b9%e8%b1%a1>图形对象</a></li>
-<li><a href=#%e5%b8%a7%e7%bc%93%e5%86%b2>帧缓冲</a></li>
 <li><a href=#%e7%89%a9%e7%90%86%e6%98%be%e5%ad%98>物理显存</a></li>
 </ul>
 </li>
@@ -100,6 +100,7 @@
 </ul>
 </li>
 </ul>
+<h2 id=应用对象>应用对象</h2>
 <h2 id=数据管理>数据管理</h2>
 <p>Vulkan 在数据管理上的核心哲学，是从 OpenGL 的“隐式状态机 + 驱动全权托管”彻底转向“显式控制 + 硬件解耦”。无论承载的是网格顶点数据还是纹理像素数据，Vulkan 都把资源的逻辑声明与物理显存严格剥离。这使得开发者总是先创建一个描述资源用途、尺寸、格式和访问方式的 Vulkan 对象，再通过显式的内存分配与绑定，将其映射到实际的 GPU 内存。</p>
 <p>这套设计的核心是两个层次：</p>
@@ -181,7 +182,6 @@ vkCreateBuffer(
 <li>VkImageView：描述如何访问和解释某个 Image，可以选择特定的 Mip Level、Array Layer 和图像格式。</li>
 <li>VkSampler：描述采样行为，例如过滤方式、寻址模式和各向异性过滤。</li>
 </ul>
-<h3 id=帧缓冲>帧缓冲</h3>
 <h3 id=物理显存>物理显存</h3>
 <p>与 OpenGL 这种由驱动在后台帮你动态扩容、隐式管理的黑盒机制不同，Vulkan 的显存管理完全是显式（Explicit）的。当你向 GPU 申请一块物理显存（VkDeviceMemory）时，你必须像在 C 语言中使用 malloc 一样，清清楚楚地告诉驱动</p>
 <p><strong>资源限制查询</strong>：</p>
